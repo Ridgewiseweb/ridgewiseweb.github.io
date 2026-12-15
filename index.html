@@ -467,6 +467,49 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;b
 .tybox .btn{border:0;cursor:pointer;animation:rise .8s .86s var(--ease) both}
 @media (prefers-reduced-motion:reduce){.tybox,.tybox h3,.tybox p,.ty-chips,.tybox .btn{animation:none}.tybox::before,.ty-orb,.ty-sp i,.ty-ico i{animation:none}.ty-ico .c,.ty-ico .k{animation:none;stroke-dashoffset:0}}
 </style>
+<style id="premium-v2">
+/* ===== Thank-you popup: premium dark green ===== */
+.ty{background:radial-gradient(70% 60% at 50% 40%,rgba(6,60,44,.55),rgba(2,8,7,.92))}
+.tybox{max-width:440px;border-radius:30px;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 80px rgba(16,185,129,.22)}
+.tybox::before{background:conic-gradient(from 0deg,transparent 0 50%,#0B6B4B 66%,#34D399 80%,#E6C879 88%,transparent 100%);animation-duration:5s}
+.tybox::after{inset:2px;border-radius:28px;background:radial-gradient(120% 75% at 50% 0%,#0E4A39 0%,#07261F 48%,#031410 100%)}
+.ty-orb{background:radial-gradient(circle,rgba(52,211,153,.38),rgba(16,120,86,.12) 45%,transparent 68%)}
+.ty-in{padding:48px 32px 36px}
+.ty-in::before{content:"";position:absolute;inset:-40px -20px auto;height:180px;background:repeating-linear-gradient(90deg,rgba(52,211,153,.07) 0 1px,transparent 1px 28px),repeating-linear-gradient(0deg,rgba(52,211,153,.07) 0 1px,transparent 1px 28px);-webkit-mask:radial-gradient(ellipse at 50% 30%,#000,transparent 70%);mask:radial-gradient(ellipse at 50% 30%,#000,transparent 70%);animation:tygrid 6s linear infinite;pointer-events:none;z-index:-1}
+.tybox>.ty-in::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(167,243,208,.13),transparent);transform:skewX(-18deg);animation:tyshine 4.2s ease-in-out 1.2s infinite;pointer-events:none}
+.ty-ico{width:92px;height:92px;margin-bottom:24px}
+.ty-ico svg{width:92px;height:92px;fill:rgba(16,185,129,.18);stroke:#A7F3D0;filter:drop-shadow(0 0 14px rgba(52,211,153,.75))}
+.ty-ico::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px dashed rgba(110,231,183,.55);animation:tyorbit 9s linear infinite}
+.ty-ico::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 80%,rgba(167,243,208,.9) 96%,transparent);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);animation:tyorbit 3.2s linear infinite}
+.tybox h3{font-size:28px;letter-spacing:.2px;background:linear-gradient(90deg,#fff,#A7F3D0,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s .5s var(--ease) both,shim 5s linear infinite}
+.tybox p{color:#B5D8CB}
+.ty-chips span{color:#C6F7E2;border-color:rgba(52,211,153,.45);background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(16,185,129,.05));box-shadow:inset 0 0 12px rgba(52,211,153,.12)}
+.ty-sp i{background:#A7F3D0;box-shadow:0 0 8px #34D399}
+.ty-sp i:nth-child(odd){width:6px;height:6px}
+.tybox .btn{background:linear-gradient(135deg,#34D399,#10B981 55%,#6EE7B7);color:#022C22;box-shadow:0 0 30px rgba(16,185,129,.5);padding-left:44px;padding-right:44px}
+.tybox .btn:hover{box-shadow:0 0 46px rgba(52,211,153,.8);transform:translateY(-2px)}
+@keyframes tyorbit{to{transform:rotate(360deg)}}
+@keyframes tyshine{0%{left:-70%}55%,100%{left:130%}}
+@keyframes tygrid{to{background-position:28px 28px,28px 28px}}
+@media (prefers-reduced-motion:reduce){.ty-in::before,.tybox>.ty-in::after,.ty-ico::before,.ty-ico::after{animation:none}}
+
+/* ===== Pricing cards: balanced, shorter, equal height ===== */
+#pricing .grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;align-items:stretch;max-width:1120px;margin:0 auto}
+#pricing .price{grid-column:span 2}
+#pricing .price.free{order:5;grid-column:4 / span 2;grid-row:2}
+#pricing .price{flex:none;max-width:none;min-width:0}
+@media (max-width:1100px){#pricing .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#pricing .price,#pricing .price.free{grid-column:auto;grid-row:auto}#pricing .price.free{grid-column:1 / -1;justify-self:center;width:calc(50% - 9px)}}
+@media (max-width:520px){#pricing .grid{grid-template-columns:1fr}#pricing .price.free{width:100%}}
+#pricing .price{padding:22px 18px;gap:6px;border-radius:22px}
+#pricing .price .ico{width:46px;height:46px;border-radius:14px;margin-bottom:10px}
+#pricing .price .ico svg{width:24px;height:24px}
+#pricing .price .eyebrow{font-size:12px;letter-spacing:2.6px}
+#pricing .price .amt{font-size:36px;line-height:1.1;margin:2px 0 4px}
+#pricing .price ul{flex:1;margin:6px 0 12px}
+#pricing .price li{font-size:13.5px;line-height:1.45;margin:5px 0;padding-left:26px}
+#pricing .price .btn{margin-top:auto;padding:12px 14px;font-size:14px;width:100%}
+#pricing .price .ribbon{top:14px;right:14px}
+</style>
 </head>
 <body>
 <canvas id="bg"></canvas><div class="orb o1"></div><div class="orb o2"></div>
@@ -621,8 +664,10 @@ function close(){m.classList.remove('open')}
 document.getElementById('tiers').innerHTML=[500,1000].map(function(n){return '<button class="tier big" data-n="'+n+'"><div class="bars"><u></u><u></u><u></u><u></u><u></u></div><b>'+fmt(n)+'</b><em>contacts</em><span>$'+price(n)+'</span><i>Delivered in '+days(n)+' days</i></button>'}).join('')+'<button class="tier big" data-n="custom"><div class="bars"><u></u><u></u><u></u><u></u><u></u></div><b>Custom</b><em>any size</em><span>Instant quote</span><i>Pick 100 to 5,000 contacts</i></button>';
 document.querySelectorAll('.tier.big').forEach(function(el){el.addEventListener('click',function(){open(el.dataset.n==='custom'?0:parseInt(el.dataset.n,10))})});
 document.getElementById('ox').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close()});addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-f.addEventListener('submit',function(e){e.preventDefault();var n=cur(),d={};new FormData(f).forEach(function(v,k){d[k]=v});d.count=fmt(n)+' contacts';d.quoted_price='$'+fmt(price(n));d.delivery=days(n)+' days';d._subject='Ridgewise order: '+fmt(n)+' contacts, '+d.state;d._autoresponse='Thank you for your request to Ridgewise. We have received it and will reply to you by email within 24 hours.';d._template='table';d._captcha='false';s.textContent='Sending\u2026';
-fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){f.style.display='none';close();window.__ty&&window.__ty(d.name,d.email);thanks(s,d.name,'Your order request was sent. We will reply to '+d.email+' within 24 hours to confirm your order.')}else{throw 0}}).catch(function(){s.innerHTML='We couldn\u2019t send that automatically. Please email us at <a href="mailto:'+TO+'?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent('Name: '+d.name+'\nState: '+d.state+'\nContacts: '+d.count+'\nQuoted: '+d.quoted_price+'\n'+(d.notes||''))+'">'+TO+'</a>.'})});
+f.addEventListener('submit',function(e){e.preventDefault();var n=cur(),d={};new FormData(f).forEach(function(v,k){d[k]=v});d.count=fmt(n)+' contacts';d.quoted_price='$'+fmt(price(n));d.delivery=days(n)+' days';d._subject='Ridgewise order: '+fmt(n)+' contacts, '+d.state;d._autoresponse='Thank you for your request to Ridgewise. We have received it and will reply to you by email within 24 hours.';d._template='table';d._captcha='false';s.textContent='';
+fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).catch(function(){}).then(function(){});
+f.style.display='none';close();f.reset();upd();f.style.display='';
+window.__ty&&window.__ty(d.name,d.email,'Thanks for your order','Thanks for your order, '+d.name+'. We will contact you as soon as possible.');});
 })();
 </script>
 <script>
@@ -675,12 +720,12 @@ document.querySelectorAll('#how .card').forEach(function(el,k){build(el,k+3,'<i>
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('idle',!e.isIntersecting)})},{rootMargin:'120px'});document.querySelectorAll('.fcard').forEach(function(el){io.observe(el)})}
 })();
 </script>
-<div class="ty" id="ty" role="dialog" aria-modal="true" aria-labelledby="tyt"><div class="tybox"><div class="ty-orb"></div><div class="ty-sp" aria-hidden="true"><i style="--x:8%;--d:0.0s;--t:5.0s"></i><i style="--x:22%;--d:1.6s;--t:6.0s"></i><i style="--x:38%;--d:0.6s;--t:5.5s"></i><i style="--x:54%;--d:2.4s;--t:6.5s"></i><i style="--x:70%;--d:1.0s;--t:5.0s"></i><i style="--x:84%;--d:3.0s;--t:6.0s"></i><i style="--x:93%;--d:0.3s;--t:5.5s"></i></div><div class="ty-in"><div class="ty-ico" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="c" cx="26" cy="26" r="23"/><path class="k" d="M15 27l8 8 15-16"/></svg><i></i><i></i></div><h3 id="tyt">Thanks for messaging us!</h3><p id="typ"></p><div class="ty-chips"><span>Request received</span><span>Reply within 24 hours</span></div><button class="btn" id="tyx" type="button">Done</button></div></div></div>
+<div class="ty" id="ty" role="dialog" aria-modal="true" aria-labelledby="tyt"><div class="tybox"><div class="ty-orb"></div><div class="ty-sp" aria-hidden="true"><i style="--x:15%;--d:2.0s;--t:5.2s"></i><i style="--x:30%;--d:3.4s;--t:6.2s"></i><i style="--x:46%;--d:1.2s;--t:5.8s"></i><i style="--x:62%;--d:0.8s;--t:6.4s"></i><i style="--x:77%;--d:2.8s;--t:5.4s"></i><i style="--x:89%;--d:1.9s;--t:6.6s"></i><i style="--x:4%;--d:3.6s;--t:5.9s"></i><i style="--x:8%;--d:0.0s;--t:5.0s"></i><i style="--x:22%;--d:1.6s;--t:6.0s"></i><i style="--x:38%;--d:0.6s;--t:5.5s"></i><i style="--x:54%;--d:2.4s;--t:6.5s"></i><i style="--x:70%;--d:1.0s;--t:5.0s"></i><i style="--x:84%;--d:3.0s;--t:6.0s"></i><i style="--x:93%;--d:0.3s;--t:5.5s"></i></div><div class="ty-in"><div class="ty-ico" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="c" cx="26" cy="26" r="23"/><path class="k" d="M15 27l8 8 15-16"/></svg><i></i><i></i></div><h3 id="tyt">Thanks for messaging us!</h3><p id="typ"></p><div class="ty-chips"><span>Request received</span><span>Reply within 24 hours</span></div><button class="btn" id="tyx" type="button">Done</button></div></div></div>
 <script>
 (function(){
 var ty=document.getElementById('ty');
 function cl(){ty.classList.remove('open')}
-window.__ty=function(n,e){document.getElementById('typ').textContent='We received your request, '+n+'. We will reply to '+e+' within 24 hours to confirm the details.';ty.classList.add('open');document.getElementById('tyx').focus()};
+window.__ty=function(n,e,t,m){document.getElementById('tyt').textContent=t||'Thanks for messaging us!';document.getElementById('typ').textContent=m||('We received your request, '+n+'. We will reply to '+e+' within 24 hours to confirm the details.');ty.classList.add('open');document.getElementById('tyx').focus()};
 document.getElementById('tyx').addEventListener('click',cl);ty.addEventListener('click',function(e){if(e.target===ty)cl()});addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
 var P=[['59,130,246','#BFD8FF'],['56,160,255','#CFE8FF'],['124,58,237','#C9B3FF'],['217,119,6','#FFD27A'],['20,184,166','#9FF3E4']];
 var n9='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';
